@@ -5,5 +5,7 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  // defining output as server allows for catch-all dynamic routing
+  output: 'server',
   integrations: [react()]
 });

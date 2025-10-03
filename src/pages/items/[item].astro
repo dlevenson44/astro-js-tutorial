@@ -1,0 +1,31 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Counter from '~/components/Counter'
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// enables dynamic routing for specified paths but isn't a "catch-all"
+// we can fetch data here though!
+// SO-- we can fetch data, create a list of IDs, and THEN specify pathing for JUST the ids that are fetched, and do something like the following at the end:
+// return items.map(item => ({
+//   params: { item }
+// }));
+// export function getStaticPaths() {
+//   return [
+//     { params: { item: "clifford" }},
+//     { params: { item: "rover" }},
+//     { params: { item: "spot" }},
+//   ];
+// }
+
+const { item } = Astro.params
+console.log('item: ', item)
+---
+
+<Layout>
+  <h1>Item Details Page!</h1>
+  <h5>{item}</h5>
+  <a href="/">Home</a>
+	<a href="/items">List</a>
+  <!-- client:idle means this will be rendered a as client component, not server -->
+  <Counter client:idle />
+</Layout>
